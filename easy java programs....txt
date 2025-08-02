@@ -1,0 +1,785 @@
+
+// Question 1: Reverse a word using loop (without inbuilt methods)
+public class Q1_ReverseWord {
+    public static void main(String[] args) {
+        String word = "TEMPLE";
+        String reversed = "";
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed += word.charAt(i); // Append each character in reverse order
+        }
+        System.out.println("Reversed word: " + reversed);
+    }
+}
+
+// Question 2: Validate Username
+import java.util.Scanner;
+public class Q2_ValidateUsername {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter username: ");
+        String user1 = sc.nextLine();
+        System.out.print("Re-enter username: ");
+        String user2 = sc.nextLine();
+        if (user1.equals(user2)) {
+            System.out.println("Username is valid");
+        } else {
+            System.out.println("Username is invalid");
+        }
+    }
+}
+
+// Question 3: Reverse a number
+import java.util.Scanner;
+public class Q3_ReverseNumber {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
+        int reversed = 0;
+        while (num != 0) {
+            int digit = num % 10;
+            reversed = reversed * 10 + digit;
+            num /= 10;
+        }
+        System.out.println("Reversed number: " + reversed);
+    }
+}
+
+// Question 4: Voting Eligibility
+import java.util.Scanner;
+public class Q4_VotingEligibility {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter age: ");
+        int age = sc.nextInt();
+        if (age >= 18) {
+            System.out.println("You are eligible to vote");
+        } else {
+            int wait = 18 - age;
+            System.out.println("You are allowed to vote after " + wait + " years");
+        }
+    }
+}
+
+// Question 5: LCM and GCD
+import java.util.Scanner;
+public class Q5_LCMGCD {
+    public static int gcd(int a, int b) {
+        while (b != 0) {
+            int t = b;
+            b = a % b;
+            a = t;
+        }
+        return a;
+    }
+
+    public static int lcm(int a, int b) {
+        return a * (b / gcd(a, b));
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        System.out.println("Enter numbers:");
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+        int resGCD = arr[0], resLCM = arr[0];
+        for (int i = 1; i < n; i++) {
+            resGCD = gcd(resGCD, arr[i]);
+            resLCM = lcm(resLCM, arr[i]);
+        }
+        System.out.println("GCD: " + resGCD);
+        System.out.println("LCM: " + resLCM);
+    }
+}
+
+// Remaining questions will continue...
+
+// Question 6: Right Triangle Star Pattern
+import java.util.Scanner;
+public class Q6_RightTrianglePattern {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of rows: ");
+        int n = sc.nextInt();
+        for (int i = 1; i <= n; i++) {
+            // Print stars equal to row number
+            for (int j = 1; j <= i; j++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 7: Pascal-like Triangle Pattern
+public class Q7_TriangleUsingNumbers {
+    public static void main(String[] args) {
+        int rows = 5, coef = 1;
+        for (int i = 0; i < rows; i++) {
+            for (int space = 1; space < rows - i; space++) {
+                System.out.print("  ");
+            }
+            for (int j = 0; j <= i; j++) {
+                if (j == 0 || i == 0)
+                    coef = 1;
+                else
+                    coef = coef * (i - j + 1) / j;
+                System.out.printf("%4d", coef);
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 8: Simple Interest with Senior Check
+import java.util.Scanner;
+public class Q8_SimpleInterest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Is senior citizen (y/n): ");
+        char senior = sc.next().charAt(0);
+        System.out.print("Enter principal amount: ");
+        double p = sc.nextDouble();
+        System.out.print("Enter number of years: ");
+        int n = sc.nextInt();
+
+        double rate = (senior == 'y' || senior == 'Y') ? 12 : 10;
+        double interest = (p * n * rate) / 100;
+        System.out.println("Interest: " + interest);
+    }
+}
+
+// Question 9: Even Index Sum of Fibonacci Series
+import java.util.Scanner;
+public class Q9_EvenSumFibonacci {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter N: ");
+        int n = sc.nextInt();
+        int[] fib = new int[2 * n + 1];
+        fib[0] = 0; fib[1] = 1;
+        int sum = fib[0];
+        for (int i = 2; i <= 2 * n; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2];
+            if (i % 2 == 0) sum += fib[i];
+        }
+        System.out.println("Sum of even indexed Fibonacci terms: " + sum);
+    }
+}
+
+// Question 10: Skipping Numbers from M to N by K
+import java.util.Scanner;
+public class Q10_SkipNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter M: ");
+        int m = sc.nextInt();
+        System.out.print("Enter N: ");
+        int n = sc.nextInt();
+        System.out.print("Enter K: ");
+        int k = sc.nextInt();
+
+        for (int i = m; i <= n; i += k + 1) {
+            System.out.print(i + " ");
+        }
+    }
+}
+
+// Question 11: Matrix Addition
+import java.util.Scanner;
+public class Q11_MatrixAddition {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter rows and columns: ");
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+
+        int[][] A = new int[r][c];
+        int[][] B = new int[r][c];
+        int[][] sum = new int[r][c];
+
+        System.out.println("Enter matrix A:");
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                A[i][j] = sc.nextInt();
+
+        System.out.println("Enter matrix B:");
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                B[i][j] = sc.nextInt();
+
+        System.out.println("Sum Matrix:");
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                sum[i][j] = A[i][j] + B[i][j];
+                System.out.print(sum[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 12: Rectangle Symbol Pattern
+import java.util.Scanner;
+public class Q12_RectanglePattern {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter symbol: ");
+        char symbol = sc.next().charAt(0);
+        System.out.print("Enter rows and columns: ");
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
+                System.out.print(symbol + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 13: Sort Names Alphabetically
+import java.util.Scanner;
+import java.util.Arrays;
+public class Q13_SortNames {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Number of names: ");
+        int n = sc.nextInt();
+        sc.nextLine(); // clear buffer
+        String[] names = new String[n];
+        for (int i = 0; i < n; i++) {
+            names[i] = sc.nextLine();
+        }
+        System.out.print("Sort Order (A/D): ");
+        char order = sc.next().charAt(0);
+        Arrays.sort(names);
+        if (order == 'D' || order == 'd') {
+            for (int i = n - 1; i >= 0; i--) {
+                System.out.println(names[i]);
+            }
+        } else {
+            for (String name : names) {
+                System.out.println(name);
+            }
+        }
+    }
+}
+
+// Question 14: Matrix Multiplication
+import java.util.Scanner;
+public class Q14_MatrixMultiplication {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter rows and cols of A: ");
+        int r1 = sc.nextInt();
+        int c1 = sc.nextInt();
+        System.out.print("Enter rows and cols of B: ");
+        int r2 = sc.nextInt();
+        int c2 = sc.nextInt();
+
+        if (c1 != r2) {
+            System.out.println("Matrix multiplication not possible.");
+            return;
+        }
+
+        int[][] A = new int[r1][c1];
+        int[][] B = new int[r2][c2];
+        int[][] result = new int[r1][c2];
+
+        System.out.println("Enter matrix A:");
+        for (int i = 0; i < r1; i++)
+            for (int j = 0; j < c1; j++)
+                A[i][j] = sc.nextInt();
+
+        System.out.println("Enter matrix B:");
+        for (int i = 0; i < r2; i++)
+            for (int j = 0; j < c2; j++)
+                B[i][j] = sc.nextInt();
+
+        // Multiply A * B
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                for (int k = 0; k < c1; k++) {
+                    result[i][j] += A[i][k] * B[k][j];
+                }
+                System.out.print(result[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 15: Number Triangle Pattern
+import java.util.Scanner;
+public class Q15_NumberTriangle {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter character to print: ");
+        char ch = sc.next().charAt(0);
+        System.out.print("Enter number of rows: ");
+        int n = sc.nextInt();
+
+        // Top half
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j >= 0; j--) {
+                System.out.print(ch + " ");
+            }
+            System.out.println();
+        }
+
+        // Bottom half
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = n - 2; j >= i; j--) {
+                System.out.print(ch + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 16: Print special characters and their count
+import java.util.Scanner;
+public class Q16_SpecialCharacters {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+        int count = 0;
+        System.out.print("Special Characters: ");
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!Character.isLetterOrDigit(ch) && !Character.isWhitespace(ch)) {
+                System.out.print(ch + " ");
+                count++;
+            }
+        }
+        System.out.println("
+Total Special Characters: " + count);
+    }
+}
+
+// Question 17: Print all composite numbers between A and B
+import java.util.Scanner;
+public class Q17_CompositeNumbers {
+    public static boolean isComposite(int n) {
+        if (n <= 1) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++)
+            if (n % i == 0) return true;
+        return false;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter A: ");
+        int a = sc.nextInt();
+        System.out.print("Enter B: ");
+        int b = sc.nextInt();
+        System.out.println("Composite numbers between A and B:");
+        for (int i = Math.min(a, b) + 1; i < Math.max(a, b); i++) {
+            if (isComposite(i)) System.out.print(i + " ");
+        }
+    }
+}
+
+// Question 18: Inverted Full Pyramid Pattern
+import java.util.Scanner;
+public class Q18_InvertedPyramid {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of rows: ");
+        int n = sc.nextInt();
+        for (int i = n; i >= 1; i--) {
+            for (int j = 0; j < n - i; j++)
+                System.out.print(" ");
+            for (int k = 0; k < 2 * i - 1; k++)
+                System.out.print("*");
+            System.out.println();
+        }
+    }
+}
+
+// Question 19: Mean, Median, Mode
+import java.util.Scanner;
+import java.util.Arrays;
+public class Q19_MeanMedianMode {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int[] freq = new int[n];
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+
+        // Mean
+        double sum = 0;
+        for (int val : arr) sum += val;
+        double mean = sum / n;
+
+        // Median
+        Arrays.sort(arr);
+        double median = (n % 2 == 0) ? (arr[n/2-1] + arr[n/2])/2.0 : arr[n/2];
+
+        // Mode
+        int maxCount = 0, mode = arr[0];
+        for (int i = 0; i < n; i++) {
+            int count = 0;
+            for (int j = 0; j < n; j++) {
+                if (arr[j] == arr[i]) count++;
+            }
+            if (count > maxCount) {
+                maxCount = count;
+                mode = arr[i];
+            }
+        }
+
+        System.out.println("Mean: " + mean);
+        System.out.println("Median: " + median);
+        System.out.println("Mode: " + mode);
+    }
+}
+
+// Question 20: Factorial
+import java.util.Scanner;
+public class Q20_Factorial {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+        int fact = 1;
+        for (int i = 1; i <= num; i++)
+            fact *= i;
+        System.out.println("Factorial: " + fact);
+    }
+}
+
+// Question 21: Symbol Triangle Pattern
+import java.util.Scanner;
+public class Q21_SymbolTriangle {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter character: ");
+        char ch = sc.next().charAt(0);
+        System.out.print("Enter number of rows: ");
+        int n = sc.nextInt();
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print(ch + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 22: Check Leap Year
+import java.util.Scanner;
+public class Q22_LeapYear {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter year: ");
+        int year = sc.nextInt();
+        if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+            System.out.println("Leap Year");
+        else
+            System.out.println("Non-Leap Year");
+    }
+}
+
+// Question 23: Number of Factors
+import java.util.Scanner;
+public class Q23_FactorCount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
+        int count = 0;
+        for (int i = 1; i <= num; i++) {
+            if (num % i == 0) count++;
+        }
+        System.out.println("Number of factors: " + count);
+    }
+}
+
+// Question 24: Perfect Number
+import java.util.Scanner;
+public class Q24_PerfectNumber {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
+        int sum = 0;
+        for (int i = 1; i < num; i++) {
+            if (num % i == 0) sum += i;
+        }
+        if (sum == num)
+            System.out.println("Perfect number");
+        else
+            System.out.println("Not a perfect number");
+    }
+}
+
+// Question 25: Count Vowels
+import java.util.Scanner;
+public class Q25_CountVowels {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a statement: ");
+        String s = sc.nextLine();
+        int count = 0;
+        for (char ch : s.toCharArray()) {
+            if ("aeiouAEIOU".indexOf(ch) != -1)
+                count++;
+        }
+        System.out.println("Number of vowels: " + count);
+    }
+}
+
+// Question 26: Hollow Square Symbol Pattern
+import java.util.Scanner;
+public class Q26_HollowSquare {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter symbol: ");
+        char ch = sc.next().charAt(0);
+        System.out.print("Enter rows and columns: ");
+        int row = sc.nextInt();
+        int col = sc.nextInt();
+        for (int i = 1; i <= row; i++) {
+            for (int j = 1; j <= col; j++) {
+                if (i == 1 || i == row || j == 1 || j == col)
+                    System.out.print(ch);
+                else
+                    System.out.print(" ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 27: Print consonants and vowels separately
+import java.util.Scanner;
+public class Q27_VowelsConsonants {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a word: ");
+        String s = sc.nextLine();
+        String vowels = "", consonants = "";
+        for (char ch : s.toCharArray()) {
+            if ("aeiouAEIOU".indexOf(ch) != -1)
+                vowels += ch + " ";
+            else if (Character.isLetter(ch))
+                consonants += ch + " ";
+        }
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+    }
+}
+
+// Question 28: Fibonacci Series
+import java.util.Scanner;
+public class Q28_FibonacciSeries {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+        int a = 0, b = 1;
+        System.out.print(a + " " + b + " ");
+        for (int i = 2; i < n; i++) {
+            int c = a + b;
+            System.out.print(c + " ");
+            a = b;
+            b = c;
+        }
+    }
+}
+
+// Question 29: Square Numbers Triangle
+import java.util.Scanner;
+public class Q29_SquareTriangle {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter rows: ");
+        int n = sc.nextInt();
+        int k = 1;
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print((k * k) + " ");
+                k++;
+            }
+            System.out.println();
+        }
+    }
+}
+
+// Question 30: Frequency of each element in array
+import java.util.Scanner;
+public class Q30_ElementFrequency {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int[] freq = new int[n];
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            if (freq[i] == -1) continue;
+            int count = 1;
+            for (int j = i + 1; j < n; j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                    freq[j] = -1;
+                }
+            }
+            freq[i] = count;
+        }
+        System.out.println("Element | Frequency");
+        for (int i = 0; i < n; i++) {
+            if (freq[i] != -1)
+                System.out.println(arr[i] + "       | " + freq[i]);
+        }
+    }
+}
+
+Find the nth odd number after n odd numbers
+
+public class OddNumber {
+    public static void main(String[] args) {
+        int n = 5;
+        int count = 0, num = 1, found = 0;
+        while (count < n) {
+            if (num % 2 != 0) count++;
+            num++;
+        }
+        while (found < n) {
+            if (num % 2 != 0) found++;
+            num++;
+        }
+        System.out.println("Nth odd after n odd: " + (num - 2));
+    }
+}
+
+ Check if character is present in a string
+
+import java.util.Scanner;
+
+public class CharInString {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        char c = sc.next().charAt(0);
+        if (s.indexOf(c) != -1)
+            System.out.println("Present");
+        else
+            System.out.println("Not Present");
+    }
+}
+
+Print pyramid and reverse pyramid
+
+public class PyramidPattern {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i <= n; i++) {
+            for (int j = i; j < n; j++) System.out.print(" ");
+            for (int k = 1; k <= (2 * i - 1); k++) System.out.print("*");
+            System.out.println();
+        }
+        for (int i = n - 1; i >= 1; i--) {
+            for (int j = n; j > i; j--) System.out.print(" ");
+            for (int k = 1; k <= (2 * i - 1); k++) System.out.print("*");
+            System.out.println();
+        }
+    }
+}
+
+Check Armstrong number
+
+import java.util.Scanner;
+
+public class Armstrong {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt(), sum = 0, temp = n;
+        int digits = String.valueOf(n).length();
+        while (n > 0) {
+            int r = n % 10;
+            sum += Math.pow(r, digits);
+            n /= 10;
+        }
+        if (sum == temp)
+            System.out.println("Armstrong");
+        else
+            System.out.println("Not Armstrong");
+    }
+}
+
+Arrange letters of word alphabetically in reverse
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class ReverseAlphabetSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        char[] c = s.toCharArray();
+        Arrays.sort(c);
+        for (int i = c.length - 1; i >= 0; i--)
+            System.out.print(c[i]);
+    }
+}
+
+Remove vowels from a string
+
+import java.util.Scanner;
+
+public class RemoveVowels {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String res = s.replaceAll("(?i)[aeiou]", "");
+        System.out.println(res);
+    }
+}
+
+Print hollow square dollar pattern
+
+
+public class HollowSquare {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == 0 || i == n - 1 || j == 0 || j == n - 1)
+                    System.out.print("$");
+                else
+                    System.out.print(" ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+
+ Sum of digits of N-digit number until single digit
+
+import java.util.Scanner;
+
+public class SingleDigitSum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        while (n >= 10) {
+            int sum = 0;
+            while (n > 0) {
+                sum += n % 10;
+                n /= 10;
+            }
+            n = sum;
+        }
+        System.out.println(n);
+    }
+}
